@@ -1,5 +1,6 @@
 package com.exortions.database.database;
 
+import com.exortions.database.database.adapters.TypeAdapterService;
 import com.exortions.database.database.schema.SchemaLoader;
 import com.exortions.database.database.schema.SchemaMigrator;
 import com.exortions.database.database.schema.SchemaRegistry;
@@ -25,6 +26,8 @@ public class DatabaseManager implements Closeable {
 
     public void enable() {
         Logger.info("Database Manager", "Initializing database manager...");
+
+        TypeAdapterService.discoverAndRegister();
 
         HikariConfig hc = new HikariConfig();
         hc.setJdbcUrl(cfg.jdbcUrl());

@@ -13,7 +13,7 @@ public class TypeAdapterService {
     public static void discoverAndRegister() {
         int count = 0;
 
-        String BASE_PACKAGE = "com.exortions.skyblock.core.database.adapters";
+        String BASE_PACKAGE = "com.exortions.database.database.adapters";
         try (ScanResult scanResult = new ClassGraph()
                 .enableClassInfo()
                 .acceptPackages(BASE_PACKAGE)
